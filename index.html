@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Basic DOM XSS Lab</title>
+</head>
+<body>
+
+<h2>Basic DOM XSS Lab</h2>
+
+<input id="input" placeholder="Write something">
+<button onclick="test()">Send</button>
+
+<div id="output"></div>
+
+<script>
+function test() {
+    let value = document.getElementById("input").value;
+
+    // Vulnerable line:
+    document.getElementById("output").innerHTML = value;
+
+    // Secure version:
+    // document.getElementById("output").textContent = value;
+}
+</script>
+
+</body>
+</html>
